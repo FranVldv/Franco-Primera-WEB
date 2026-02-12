@@ -26,7 +26,7 @@ export const profile = {
             description: "Esquema de backend para gestión de pacientes y turnos en salud.",
             tech: ["TypeScript", "NestJS"],
             icon: "fas fa-notes-medical",
-            link: "#"
+            link: "https://github.com/FranVldv/medical-api"
         },
         {
             title: "Módulo Self Check-In",
