@@ -1,0 +1,239 @@
+/* --- CLASE MAESTRA DE VIDRIO --- */
+/* Aplicamos esto a todas las cards */
+.navbar, .hero-card, .skill-pill, .project-card, .btn-theme {
+    background: rgba(255, 255, 255, 0.01); /* Transparencia blanca */
+    backdrop-filter: blur(12px);            /* El efecto borroso detrás */
+    -webkit-backdrop-filter: blur(12px);    /* Para Safari */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Borde sutil */
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .navbar, 
+[data-theme="dark"] .hero-card, 
+[data-theme="dark"] .skill-pill, 
+[data-theme="dark"] .project-card,
+[data-theme="dark"] .btn-theme {
+    background: rgba(30, 41, 59, 0.01); /* Transparencia oscura */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    margin: 0 20px;
+    border-radius: 20px; 
+}
+
+.logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+.logo span { color: var(--primary); }
+
+/* --- HERO CARD --- */
+.hero-card {
+    padding: 4rem 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.profile-avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+}
+
+.role-tag {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.bio-text {
+    color: var(--text-main); 
+    opacity: 0.9;            
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Asegurar que los textos de proyectos se lean */
+.project-info p {
+    color: var(--text-main);
+    opacity: 0.8;
+    margin: 5px 0 15px;
+}
+
+/* --- SKILLS GRID --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-pill {
+    padding: 2rem 1rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+    cursor: default;
+}
+
+/* Efecto Hover Vidrio Líquido */
+.skill-pill:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(255, 255, 255, 0.6); /* Efecto iluminación */
+    border-color: var(--skill-color);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .skill-pill:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.skill-pill i { font-size: 2.5rem; color: var(--skill-color); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+
+/* --- PROJECT CARDS --- */
+#projects-render {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    padding: 2rem;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.5); /* Efecto iluminación */
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .project-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.project-icon {
+    font-size: 1.8rem;
+    color: var(--accent);
+    background: rgba(6, 182, 212, 0.1); /* Acento transparente */
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    backdrop-filter: none; /* Evitamos doble blur */
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-family: 'Courier New', monospace;
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(79, 70, 229, 0.2);
+}
+
+/* --- FOOTER & BOTON --- */
+.btn-theme {
+    padding: 0.5rem 0.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.4rem;
+    transition: var(--transition);
+}
+
+.btn-theme:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: rotate(15deg);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 2rem;
+    padding: 2rem;
+}
+/* --- FOOTER & SOCIAL LINKS --- */
+footer {
+    padding: 4rem 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilo base para los iconos */
+.social-links a {
+    color: var(--text-muted); /* Color gris neutro por defecto */
+    transition: var(--transition); /* Suaviza el cambio de color */
+    display: inline-block;
+}
+
+/* Hover con colores oficiales de marca */
+.social-links a.github:hover {
+    color: #333; /* Negro GitHub */
+    transform: translateY(-5px);
+}
+
+.social-links a.linkedin:hover {
+    color: #0077b5; /* Azul LinkedIn */
+    transform: translateY(-5px);
+}
+
+.social-links a.whatsapp:hover {
+    color: #25d366; /* Verde WhatsApp */
+    transform: translateY(-5px);
+}
+
+.social-links a.gmail:hover {
+    color: #ea4335; /* Rojo Gmail */
+    transform: translateY(-5px);
+}

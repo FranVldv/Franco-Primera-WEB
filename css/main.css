@@ -1,0 +1,101 @@
+:root {
+    /* --- PALETA DE COLORES --- */
+    --primary: #4f46e5;       /* Indigo vibrante */
+    --primary-soft: #e0e7ff;
+    --accent: #06b6d4;        /* Cyan */
+    --text-main: #1e293b;     /* Gris muy oscuro para modo claro */
+    --text-muted: #64748b;
+    
+    /* --- VARIABLES DE EFECTOS --- */
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --radius: 20px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* --- FONDO MODO CLARO (Degradado Suave Azulado) --- */
+    --bg-body: radial-gradient(circle at 10% 20%, rgb(239, 246, 255) 0%, rgb(219, 228, 255) 90%);
+    
+    /* Color de los títulos en modo claro */
+    --title-gradient: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+}
+
+[data-theme="dark"] {
+    /* --- COLORES MODO OSCURO --- */
+    --text-main: #f1f5f9;     /* Blanco hueso para texto */
+    --text-muted: #94a3b8;    /* Gris azulado claro */
+    --primary-soft: rgba(79, 70, 229, 0.2); /* Fondo de tags más sutil */
+
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Sombra más fuerte */
+
+    /* --- FONDO MODO OSCURO (Slate Profundo / "Noche") --- */
+    /* Este es el cambio clave: un degradado oscuro real */
+    --bg-body: radial-gradient(circle at 50% 50%, #0f172a 0%, #1e293b 100%);
+
+    /* Color de los títulos en modo oscuro (Cyan a Blanco) */
+    --title-gradient: linear-gradient(135deg, #f1f5f9 0%, #06b6d4 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg-body); /* Ahora usa la variable dinámica */
+    background-attachment: fixed; /* Evita que el fondo se mueva feo al scrollear */
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+    transition: background 0.5s ease, color 0.3s ease; /* Suaviza el cambio de luces */
+}
+
+/* --- ORBES DE LUZ DE FONDO (Mejorados para Dark Mode) --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    opacity: 0.15; /* Un poco más visible */
+    filter: blur(90px);
+    z-index: -1;
+    pointer-events: none; /* Para que no interfiera con clicks */
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.15;
+    filter: blur(90px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section { padding: 4rem 0; }
+
+.section-title { 
+    text-align: center; 
+    margin-bottom: 2.5rem; 
+    font-size: 2.2rem; 
+    font-weight: 800;
+    letter-spacing: -1px;
+    
+    /* El truco para que el título no se pierda */
+    background: var(--title-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    /* Fallback por si el navegador no soporta background-clip */
+    color: var(--text-main); 
+}

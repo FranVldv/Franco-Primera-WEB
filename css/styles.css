@@ -1,0 +1,56 @@
+/* --- VARIABLES DEL SISTEMA (Design Tokens) --- */
+:root {
+    /* Colores Base (Elegantes y Claros) */
+    --bg-base:          #f8fafc;    /* Fondo principal muy claro */
+    --bg-card:          #ffffff;    /* Fondo de tarjetas y secciones */
+    --bg-alt:           #f1f5f9;    /* Fondo alternativo para contraste */
+    
+    /* Colores de Texto */
+    --text-main:        #1e293b;    /* Azul muy oscuro para lectura principal */
+    --text-muted:       #475569;    /* Gris azulado para textos secundarios */
+    --text-light:       #94a3b8;    /* Para detalles o iconos suaves */
+    
+    /* Identidad y Acento */
+    --primary:          #4f46e5;    /* Indigo profesional */
+    --primary-soft:     #e0e7ff;    /* Versión clara del primario para hovers */
+    --accent:           #06b6d4;    /* Cian para detalles vivos */
+    
+    /* Bordes y Sombras */
+    --border:           #e2e8f0;    /* Líneas divisorias sutiles */
+    --shadow-sm:        0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md:        0 10px 15px -3px rgba(0,0,0,0.05);
+    
+    /* Tipografía y Espaciado */
+    --font-main:        'Inter', system-ui, -apple-system, sans-serif;
+    --radius:           12px;       /* Bordes redondeados modernos */
+    --transition:       all 0.3s ease;
+}
+
+/* --- RESET PROFESIONAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en links */
+}
+
+body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
